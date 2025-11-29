@@ -11,7 +11,8 @@
                 <div class="p-6 text-gray-900">
 
                     <div style="margin-bottom: 20px;">
-                        <a href="/product/create" style="background: blue; color: white; padding: 10px; text-decoration: none; border-radius: 5px;">
+                        <a href="/product/create"
+                           style="background: blue; color: white; padding: 10px; text-decoration: none; border-radius: 5px;">
                             + Добавить новый товар
                         </a>
                     </div>
@@ -19,6 +20,9 @@
                     @foreach ($products as $product)
                         <div style="border-bottom: 1px solid #ccc; margin-bottom: 10px; padding-bottom: 10px;">
                             <h3 style="font-size: 1.2rem; font-weight: bold;">{{ $product->name }}</h3>
+                            <p class="text-sm text-gray-500">
+                                Категория: {{ $product->category->name }}
+                            </p>
                             <p>{{ $product->description }}</p>
                             <p><strong>Цена: {{ $product->price }} $</strong></p>
                             <p style="color: #f61500"><strong>Скидка: {{ $product->discount }} %</strong></p>

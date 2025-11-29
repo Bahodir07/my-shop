@@ -18,6 +18,7 @@ return new class extends Migration
             $table->float('price');
             $table->float('discount')->default(0);
             $table->string('image')->nullable();
+            $table->foreignId('category_id')->constrained()->onDelete('cascade');
             $table->timestamps();
         });
     }

@@ -34,13 +34,23 @@
                         <br>
                         <div>
                             <label><strong>Цена:</strong></label><br>
-                            <input type="number" style="border-radius: 5px " name="price" placeholder="1000">
+                            <input type="number" style="border-radius: 5px " name="price" placeholder="1000"
+                                   step="0.01">
                         </div>
                         <br>
                         <br>
                         <div>
                             <label><strong>Скидка:</strong></label><br>
                             <input type="number" style="border-radius: 5px " name="discount" placeholder="5%">
+                        </div>
+                        <br>
+                        <div class="mt-4">
+                            <label><strong>Категория:</strong></label><br>
+                            <select name="category_id" style="border: 1px solid #ccc; border-radius: 5px; padding: 5px; width: 12%">
+                                @foreach ($categories as $category)
+                                    <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                @endforeach
+                            </select>
                         </div>
                         <br>
                         <button

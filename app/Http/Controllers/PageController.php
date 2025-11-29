@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use \Illuminate\Contracts\View\Factory, \Illuminate\Contracts\View\View;
@@ -17,13 +18,14 @@ class PageController extends Controller
 
     public function index(): View
     {
-        $products = Product::all();
+        $products = Product::with('category')->get();
         return view('catalog', ['products' => $products]);
     }
 
     public function create(): View
     {
-        return view('create-product');
+        $categories = Category::all();
+        return view('create-product', ['categories' => $categories]);
     }
 
     public function store(Request $request): RedirectResponse
@@ -33,6 +35,7 @@ class PageController extends Controller
             'description' => 'required|string|min:0',
             'price' => 'required|numeric|min:0',
             'discount' => 'numeric|min:0|max:100|nullable',
+            'category_id' => 'exists:categories,id'
         ]);
 
         $product = new Product();
@@ -40,6 +43,7 @@ class PageController extends Controller
         $product->description = $request->description;
         $product->price = $request->price;
         $product->discount = $request->discount ?? 0;
+        $product->category_id = $request->category_id;
         $product->save();
 
         return redirect('/catalog');
@@ -57,8 +61,9 @@ class PageController extends Controller
     public function edit(int $id): View|Factory|Redirector|RedirectResponse
     {
         $product = Product::find($id);
+        $categories = Category::all();
         if ($product) {
-            return view('edite-product', ['product' => $product]);
+            return view('edite-product', ['product' => $product, 'categories' => $categories]);
         }
 
         return redirect('/catalog');
@@ -66,6 +71,14 @@ class PageController extends Controller
 
     public function update(Request $request, int $id): RedirectResponse
     {
+        $validated = $request->validate([
+            'name' => 'required|min:3|max:255',
+            'description' => 'required|string|min:0',
+            'price' => 'required|numeric|min:0',
+            'discount' => 'numeric|min:0|max:100|nullable',
+            'category_id' => 'exists:categories,id'
+        ]);
+
         $product = Product::find($id);
 
         if ($product) {
@@ -73,6 +86,7 @@ class PageController extends Controller
             $product->description = $request->description;
             $product->price = $request->price;
             $product->discount = $request->discount;
+            $product->category_id= $request->category_id;
             $product->save();
         }
 

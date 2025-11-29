@@ -26,13 +26,30 @@
                         <br>
                         <div>
                             <label><strong>Цена:</strong></label><br>
-                            <input type="number" style="border-radius: 5px " name="price" value="{{ $product->price }}">
+                            <input type="number" style="border-radius: 5px " name="price" value="{{ $product->price }}"
+                                   step="0.01">
                         </div>
+                        <br>
                         <div>
                             <label><strong>Скидка:</strong></label><br>
                             <input type="number" style="border-radius: 5px " name="discount"
-                                   value="{{ $product->discount }}">
+                                   value="{{ $product->discount }}" step="any|0.01">
                         </div>
+                        <br>
+                        <div class="mt-4">
+                            <label>Категория:</label><br>
+                            <select name="category_id" style="border: 1px solid #ccc; border-radius: 5px; padding: 5px; width: 12%;">
+                                @foreach ($categories as $category)
+                                    <option
+                                        value="{{ $category->id }}"
+                                        {{ $product->category_id == $category->id ? 'selected' : '' }}
+                                    >
+                                        {{ $category->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <br>
                         <br>
                         <button
                             style="background: blue; color: white; padding: 10px; text-decoration: none; border-radius: 5px;"
