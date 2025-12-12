@@ -9,7 +9,7 @@
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
                     @if ($errors->any())
-                        <div style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 10px;">
+                        <div style="color: red; border: 1px solid red; border-radius: 5px; padding: 10px; margin-bottom: 10px; width: 25%">
                             <ul>
                                 @foreach ($errors->all() as $error)
                                     <li>{{ $error }}</li>
@@ -17,7 +17,7 @@
                             </ul>
                         </div>
                     @endif
-                    <form action="/product" method="POST">
+                    <form action="/product" enctype="multipart/form-data" method="POST">
 
                         @csrf
 
@@ -30,6 +30,11 @@
                             <label><strong>Описание:</strong></label><br>
                             <textarea name="description" style="border-radius: 5px "
                                       placeholder="Описание товара"></textarea>
+                        </div>
+                        <br>
+                        <div class="mt-4">
+                            <label><strong>Фото товара:</strong></label><br>
+                            <input type="file" name="image" class="border p-2 w-full" style="border-radius: 5px; width: 25%">
                         </div>
                         <br>
                         <div>
@@ -46,7 +51,8 @@
                         <br>
                         <div class="mt-4">
                             <label><strong>Категория:</strong></label><br>
-                            <select name="category_id" style="border: 1px solid #ccc; border-radius: 5px; padding: 5px; width: 12%">
+                            <select name="category_id"
+                                    style="border: 1px solid #ccc; border-radius: 5px; padding: 5px; width: 12%">
                                 @foreach ($categories as $category)
                                     <option value="{{ $category->id }}">{{ $category->name }}</option>
                                 @endforeach

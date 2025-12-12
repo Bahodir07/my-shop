@@ -9,7 +9,7 @@
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
                     <h1><strong>Редактировать: {{ $product->name }}</strong></h1>
-                    <form action="/product/{{ $product->id }}" method="POST">
+                    <form action="/product/{{ $product->id }}" enctype="multipart/form-data" method="POST">
 
                         @csrf
                         @method('PUT')
@@ -22,6 +22,11 @@
                             <label><strong>Описание:</strong></label><br>
                             <textarea name="description"
                                       style="border-radius: 5px ">{{ $product->description }}</textarea>
+                        </div>
+                        <br>
+                        <div class="mt-4">
+                            <label>Фото товара:</label><br>
+                            <input type="file" name="image" class="border p-2 w-full" style="border-radius: 5px; width: 25%">
                         </div>
                         <br>
                         <div>

@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
  * @property int $id
@@ -31,6 +32,8 @@ use Illuminate\Support\Carbon;
  */
 class Product extends Model
 {
+    use HasFactory;
+    protected $fillable = ['name', 'price', 'description', 'category_id', 'image'];
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);

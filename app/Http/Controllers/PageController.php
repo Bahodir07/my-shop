@@ -16,9 +16,16 @@ class PageController extends Controller
         return view('about');
     }
 
-    public function index(): View
+    public function index(Request $request): View
     {
-        $products = Product::with('category')->get();
+        $query = Product::with('category');
+        if ($request->has('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+            $query->orWhere('description', 'like', '%' . $request->search . '%');
+        }
+
+        $products = $query->paginate(4)->withQueryString();
+
         return view('catalog', ['products' => $products]);
     }
 
@@ -35,7 +42,8 @@ class PageController extends Controller
             'description' => 'required|string|min:0',
             'price' => 'required|numeric|min:0',
             'discount' => 'numeric|min:0|max:100|nullable',
-            'category_id' => 'exists:categories,id'
+            'category_id' => 'exists:categories,id',
+            'image' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
         $product = new Product();
@@ -44,6 +52,11 @@ class PageController extends Controller
         $product->price = $request->price;
         $product->discount = $request->discount ?? 0;
         $product->category_id = $request->category_id;
+
+        if ($request->hasFile('image')) {
+            $path = $request->file('image')->store('products', 'public');
+            $product->image = $path;
+        }
         $product->save();
 
         return redirect('/catalog');
@@ -76,7 +89,8 @@ class PageController extends Controller
             'description' => 'required|string|min:0',
             'price' => 'required|numeric|min:0',
             'discount' => 'numeric|min:0|max:100|nullable',
-            'category_id' => 'exists:categories,id'
+            'category_id' => 'exists:categories,id',
+            'image' => 'mimes:jpeg,jpg,png|nullable|image|max:2048'
         ]);
 
         $product = Product::find($id);
@@ -86,9 +100,15 @@ class PageController extends Controller
             $product->description = $request->description;
             $product->price = $request->price;
             $product->discount = $request->discount;
-            $product->category_id= $request->category_id;
+            $product->category_id = $request->category_id;
             $product->save();
         }
+
+        if ($request->hasFile('image')) {
+            $path = $request->file('image')->store('products', 'public');
+            $product->image = $path;
+        }
+        $product->save();
 
         return redirect('/catalog');
     }
