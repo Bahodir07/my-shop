@@ -34,10 +34,14 @@
                 <div class="p-6 text-gray-900">
 
                     <div style="margin-bottom: 20px;">
-                        <a href="/product/create"
-                           style="background: blue; color: white; padding: 10px; text-decoration: none; border-radius: 5px;">
-                            + Добавить новый товар
-                        </a>
+                        @auth
+                            @if(Auth::user()->is_admin)
+                                <a href="/product/create"
+                                   style="background: blue; color: white; padding: 10px; text-decoration: none; border-radius: 5px;">
+                                    + Добавить новый товар
+                                </a>
+                            @endif
+                        @endauth
                     </div>
 
                     @foreach ($products as $product)
@@ -60,13 +64,18 @@
                             <p style="color: #f61500"><strong>Скидка: {{ $product->discount }} %</strong></p>
 
                             <div style="display: flex; gap: 10px;">
-                                <a href="/product/{{ $product->id }}/edit" style="color: blue;">Редактировать</a>
+                                @auth
+                                    @if(Auth::user()->is_admin)
+                                        <a href="/product/{{ $product->id }}/edit"
+                                           style="color: blue;">Редактировать</a>
 
-                                <form action="/product/{{ $product->id }}" method="POST">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" style="color: red;">Удалить</button>
-                                </form>
+                                        <form action="/product/{{ $product->id }}" method="POST">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" style="color: red;">Удалить</button>
+                                        </form>
+                                    @endif
+                                @endauth
                             </div>
                         </div>
                     @endforeach
